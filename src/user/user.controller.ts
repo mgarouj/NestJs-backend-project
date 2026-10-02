@@ -1,4 +1,4 @@
-import { Controller, Get, Query, Param, Post, Body, Put } from '@nestjs/common';
+import { Controller, Get, Query, Param, Post, Body, Put, Delete } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { UserService } from './user.service.js';
@@ -7,32 +7,36 @@ import { UserService } from './user.service.js';
 
 @Controller('user')
 export class UserController {
+    // Injects UserService so the controller can delegate user operations.
     constructor(private readonly userService: UserService) {}
     // Gets one user by the id provided in the URL.
     @Get(':id')
-    getUserById(@Param('id') id: string){
-        return { id, name: 'user' };
+    getUserById(@Param('id') id: string): unknown{
+        return this.userService.findOneUser(Number(id));
     }
 
     // Gets all users, or filters them by the optional name query parameter.
     @Get()
-    getUsers(@Query('name') name: string){
+    getUsers(@Query('name') name: string): ReturnType<UserService['findAllUsers']>{
         return this.userService.findAllUsers(name);
     }
 
     // Creates a new user using data from the request body.
     @Post()
-    createUser(@Body() CreateUserDto: CreateUserDto){
-        return { data: CreateUserDto, message: 'User created successfully'}
+    createUser(@Body() CreateUserDto: CreateUserDto): unknown{
+        return this.userService.createUser(CreateUserDto);
     }
 
     // Updates the user with the given id using data from the request body.
     @Put(':id')
-    updateUser(@Param('id') id: string, @Body() UpdateUserDto: UpdateUserDto){
-        return {
-            data: {id, ...UpdateUserDto},
-            message: 'User updated successfully',
-        }
+    updateUser(@Param('id') id: string, @Body() UpdateUserDto: UpdateUserDto): unknown{
+        return this.userService.updateUser(Number(id), UpdateUserDto);
+    }
+
+    // Deletes the user with the given id.
+    @Delete(':id')
+    deleteUser(@Param('id') id: string): unknown {
+        return this.userService.deleteUser(Number(id));
     }
 }
 
