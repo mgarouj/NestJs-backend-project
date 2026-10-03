@@ -1,4 +1,4 @@
-import { Controller, Get, Query, Param, Post, Body, Put, Delete } from '@nestjs/common';
+import { Controller, Get, Query, Param, Post, Body, Put, Delete, ParseIntPipe } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { UserService } from './user.service.js';
@@ -11,8 +11,8 @@ export class UserController {
     constructor(private readonly userService: UserService) {}
     // Gets one user by the id provided in the URL.
     @Get(':id')
-    getUserById(@Param('id') id: string): unknown{
-        return this.userService.findOneUser(Number(id));
+    getUserById(@Param('id', ParseIntPipe) id: number): unknown{
+        return this.userService.findOneUser(id);
     }
 
     // Gets all users, or filters them by the optional name query parameter.
