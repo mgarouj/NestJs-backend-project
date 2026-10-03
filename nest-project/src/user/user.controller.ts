@@ -1,7 +1,8 @@
-import { Controller, Get, Query, Param, Post, Body, Put, Delete, ParseIntPipe } from '@nestjs/common';
+import { Controller, Get, Query, Param, Post, Body, Put, Delete, ParseIntPipe, UseGuards } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { UpdateUserDto } from './dto/update-user.dto.js';
 import { UserService } from './user.service.js';
+import { RoleGuard } from '../guard/role.guard.js';
 
 // @Get('all')  -> GET /user/all
 
@@ -35,6 +36,7 @@ export class UserController {
 
     // Deletes the user with the given id.
     @Delete(':id')
+    @UseGuards(RoleGuard)
     deleteUser(@Param('id') id: string): unknown {
         return this.userService.deleteUser(Number(id));
     }
