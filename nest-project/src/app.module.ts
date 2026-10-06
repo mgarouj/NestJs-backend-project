@@ -5,6 +5,7 @@ import { AppService } from './app.service.js';
 import { UserModule } from './user/user.module.js';
 import { ApiKeyMiddleware } from './middleware/api-key.middleware.js';
 import { UserController } from './user/user.controller.js';
+import { TypeOrmModule } from '@nestjs/typeorm';
 
 // export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -18,6 +19,17 @@ import { UserController } from './user/user.controller.js';
     //   serviceId: 'nest-project',
     // }),
     UserModule,
+    TypeOrmModule.forRoot({
+      type: 'postgres',
+      host: 'localhost',
+      port: 5432,
+      username: 'postgres',
+      password: 'postgres',
+      database: 'clinic_db',
+      autoLoadEntities: true,
+      synchronize: true, // only in development
+      entities: []
+    })
   ],
   controllers: [AppController],
   providers: [AppService],
