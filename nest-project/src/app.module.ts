@@ -7,6 +7,7 @@ import { ApiKeyMiddleware } from './middleware/api-key.middleware.js';
 import { UserController } from './user/user.controller.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProductModule } from './product/product.module.js';
+import { ProductsModule } from './products/products.module.js';
 
 // export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -22,6 +23,8 @@ import { ProductModule } from './product/product.module.js';
     UserModule,
     // ProductModule uses the connection created by this TypeOrmModule.forRoot().
     ProductModule,
+    // Registers the /products controller and the Products TypeORM repository.
+    ProductsModule,
     // Creates one application-wide TypeORM DataSource and connects it to PostgreSQL.
     TypeOrmModule.forRoot({
       // This selects the PostgreSQL driver. The pg package provides that driver.

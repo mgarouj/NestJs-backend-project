@@ -3,7 +3,7 @@ import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 import { ProductService } from './product.service.js';
 
-@Controller('products')
+@Controller('product')
 export class ProductController {
     // The controller does not query the database directly; the service owns persistence.
     constructor(private readonly productService: ProductService) {}
