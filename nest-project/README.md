@@ -31,6 +31,53 @@
 $ npm install
 ```
 
+## TypeORM example
+
+This project now includes a database-backed `Product` example at `/products`.
+The request flow is:
+
+`ProductController` -> `ProductService` -> injected `Repository<Product>` -> PostgreSQL
+
+The entity in `src/user/dto/product.entity.ts` describes the database table:
+
+- `@Entity()` makes `Product` a table.
+- `@PrimaryGeneratedColumn()` creates an auto-incrementing `id`.
+- `@Column()` maps class properties to table columns.
+- `@CreateDateColumn()` and `@UpdateDateColumn()` are maintained by TypeORM.
+
+`ProductModule` registers the repository with `TypeOrmModule.forFeature([Product])`.
+That makes `@InjectRepository(Product)` available in `ProductService`:
+
+- `repository.find()` reads all rows.
+- `repository.findOneBy({ id })` reads one row.
+- `repository.create(dto)` creates an entity object in memory.
+- `repository.save(entity)` inserts or updates the row.
+- `repository.remove(entity)` deletes the row.
+
+The database configuration currently expects PostgreSQL at `localhost:5432` with
+database `clinic_db`, user `postgres`, and password `postgres`. Create that database
+and then start the application with:
+
+```bash
+$ npm run start:dev
+```
+
+Example requests:
+
+```bash
+curl http://localhost:3000/products
+curl -X POST http://localhost:3000/products \
+  -H 'Content-Type: application/json' \
+  -d '{"title":"Keyboard","description":"Mechanical keyboard","price":99.99}'
+curl -X PUT http://localhost:3000/products/1 \
+  -H 'Content-Type: application/json' \
+  -d '{"price":89.99}'
+curl -X DELETE http://localhost:3000/products/1
+```
+
+Compare this with `UserService`: users currently live in an in-memory array, so
+they disappear when the application restarts. Products are persisted by PostgreSQL.
+
 ## Compile and run the project
 
 ```bash

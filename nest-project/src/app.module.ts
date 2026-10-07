@@ -6,6 +6,7 @@ import { UserModule } from './user/user.module.js';
 import { ApiKeyMiddleware } from './middleware/api-key.middleware.js';
 import { UserController } from './user/user.controller.js';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ProductModule } from './product/product.module.js';
 
 // export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -19,16 +20,24 @@ import { TypeOrmModule } from '@nestjs/typeorm';
     //   serviceId: 'nest-project',
     // }),
     UserModule,
+    // ProductModule uses the connection created by this TypeOrmModule.forRoot().
+    ProductModule,
+    // Creates one application-wide TypeORM DataSource and connects it to PostgreSQL.
     TypeOrmModule.forRoot({
+      // This selects the PostgreSQL driver. The pg package provides that driver.
       type: 'postgres',
+      // These values tell TypeORM where the clinic_db database is running.
       host: 'localhost',
       port: 5432,
       username: 'postgres',
       password: 'postgres',
       database: 'clinic_db',
+      // Automatically includes entities registered by feature modules.
       autoLoadEntities: true,
+      // Creates/updates tables from entities during development. Use migrations in production.
       synchronize: true, // only in development
-      entities: []
+      // Kept empty because autoLoadEntities discovers Product through ProductModule.
+      entities: [],
     })
   ],
   controllers: [AppController],
