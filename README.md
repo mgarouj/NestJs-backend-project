@@ -17,7 +17,7 @@ A REST API I built to learn NestJS, with TypeScript, TypeORM and PostgreSQL.
 | `/product` | PostgreSQL | GET, POST, PUT, DELETE |
 | `/products` | PostgreSQL | GET, POST, PATCH, DELETE |
 
-The `/user` routes need an `x-api-key` header. The value is in `nest-project/src/middleware/api-key.middleware.ts`.
+The `/user` routes need an `x-api-key` header. The value is in `nest-project/src/middleware/api-key.middleware.ts`. `DELETE /user/:id` also needs the header `role: admin`.
 
 ## Run
 
@@ -30,3 +30,11 @@ npm run start:dev
 ```
 
 The API runs on http://localhost:3000.
+
+## Test
+
+The unit tests don't need a database:
+
+```bash
+npm test
+```
